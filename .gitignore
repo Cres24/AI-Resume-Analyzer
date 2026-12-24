@@ -1,0 +1,25 @@
+@'
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+
+# React
+node_modules/
+dist/
+build/
+
+# Environment
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+'@ | Set-Content ..\.gitignore
