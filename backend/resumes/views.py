@@ -14,13 +14,13 @@ class ResumeViewSet(viewsets.ModelViewSet):
 
     parser_classes = [
         MultiPartParser,
-        FormParser
+        FormParser,
     ]
 
     def get_queryset(self):
         return Resume.objects.filter(
             user=self.request.user
-        )
+        ).order_by("-uploaded_at")
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
